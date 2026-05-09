@@ -1,0 +1,2 @@
+class VelraException(Exception):
+    pass
