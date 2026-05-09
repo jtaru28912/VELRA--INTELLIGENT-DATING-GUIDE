@@ -1,107 +1,215 @@
 ---
+
 title: Velra Intelligent Dating
 emoji: 💖
 colorFrom: pink
 colorTo: purple
 sdk: docker
 app_port: 7860
+--------------
+
+# 💖 Velra — AI Relationship Intelligence Engine
+
+Velra is an AI-powered relationship intelligence platform designed for modern dating dynamics.
+
+Unlike generic therapy chatbots, Velra analyzes:
+
+* emotional patterns
+* communication consistency
+* attraction dynamics
+* attachment behavior
+* conversational asymmetry
+* user intent
+
+to generate psychologically adaptive relationship insights.
+
+Users can upload:
+
+* text conversations
+* screenshots
+* emotional context
+
+and receive:
+
+* emotional analysis
+* strategic guidance
+* compatibility insights
+* calibrated response suggestions
+
 ---
 
-# 💖 Velra – AI Relationship Co-Pilot
+# 🚀 Problem
 
-Velra is an elite AI-powered psychological profiler for modern dating. It analyzes text conversations and chat screenshots, predicts emotional compatibility, detects contradictions, and provides actionable relationship advice without using generic therapy terminology.
+Modern dating communication is emotionally ambiguous.
+
+People struggle to understand:
+
+* mixed signals
+* inconsistent behavior
+* attachment imbalance
+* emotional availability
+* intention mismatch
+* casual vs serious dynamics
+
+Existing AI systems provide generic therapy-style advice that ignores the user's actual relationship objective.
 
 ---
 
-## 🚀 Features
+# ✅ Solution
 
-- 💬 **Chat + Screenshot Analysis:** Upload raw text or screenshots (powered by OCR)
-- 🧠 **Elite Emotional Intelligence:** Extracts true intent, power dynamics, and emotional asymmetry.
-- ⚠️ **Risk & Contradiction Detection:** Calls out discrepancies between what people say and what they do.
-- 🎯 **Perspective-Aware Strategy:** Adjusts advice based on exactly what *you* want (casual, commitment, detachment).
-- 💘 **Actionable Replies:** Generates exactly calibrated text messages to send.
-- 🤖 **Multi-Agent System:** Powered by specialized AI agents for Analysis, Psychology, and Strategy.
+Velra acts as an emotionally intelligent relationship analysis engine.
+
+The system:
+
+* extracts conversations from screenshots using OCR
+* analyzes behavioral patterns using multiple AI agents
+* adapts advice based on the user's intent
+* generates psychologically calibrated insights
+
+Velra focuses on:
+
+* emotional realism
+* strategic adaptability
+* modern dating psychology
+* objective-aware analysis
 
 ---
 
-## 📂 Project Structure
+# 🧠 Core Features
+
+* 💬 Chat + Screenshot Analysis
+* 🧠 Multi-Agent Psychological Reasoning
+* ⚠️ Contradiction & Risk Detection
+* 🎯 Objective-Aware Strategy Generation
+* 💘 Suggested Replies & Action Plans
+* 🔍 OCR-based Screenshot Understanding
+* 🤖 AMD GPU Powered Inference
+
+---
+
+# 🏗️ Architecture
+
+Frontend (Streamlit)
+↓
+Backend (FastAPI)
+↓
+OCR Engine (Tesseract)
+↓
+Multi-Agent Pipeline
+↓
+Qwen 2.5 7B Inference
+↓
+AMD MI300X GPU via vLLM
+
+---
+
+# ⚡ AMD Stack Usage
+
+Velra uses:
+
+* AMD MI300X GPUs
+* AMD Developer Cloud
+* ROCm
+* vLLM inference server
+
+The AMD infrastructure enables:
+
+* large-context inference
+* multi-agent orchestration
+* scalable LLM reasoning
+* real-time emotional analysis
+
+AGENTIC AI TRACK :
+
+* Crew AI 
+* multi agentic architecure 
+* agents are under backend/agents folder.
+
+---
+
+# 📂 Project Structure
 
 ```text
-velra/
-│
-├── frontend/
-│   ├── app.py              # Main Streamlit UI entry point
-│   ├── shared.py           # Shared UI components and logic
-│   └── pages/
-│       └── results.py      # Result visualization page
-│
-├── backend/
-│   ├── app.py              # FastAPI server handling agent orchestration
-│   ├── core/               # App configuration and logging
-│   ├── llm/                # LLM factory and provider setup
-│   ├── services/           # External services (OCR engine)
-│   ├── utils.py            # JSON parsing and utilities
-│   └── agents/             # Core AI Multi-Agent Architecture
-│       ├── perspective.py  # Fast perspective and role identification
-│       ├── analyst.py      # Behavioral analysis and screenshot grounding
-│       ├── psychology.py   # Attachment, intent alignment, and dynamics
-│       └── strategy.py     # High-value, objective-based action plans
-│
-├── requirements.txt        # Python dependencies
-├── .env                    # Environment variables (Keys & Providers)
-└── README.md               # Project documentation
+frontend/
+backend/
+Dockerfile
+requirements.txt
+start.sh
+README.md
 ```
 
 ---
 
-## 🧠 Architecture Flow
+# 🌐 Live Demo
 
-`Frontend (Streamlit) → Backend (FastAPI) → OCR Engine (Tesseract) → Agents (Perspective → Analyst + Psychology → Strategy) → LLM Inference (AMD/OpenAI)`
+Hugging Face Space:
+
+https://huggingface.co/spaces/lablab-ai-amd-developer-hackathon/Velra-Intelligent-Dating
 
 ---
 
-## ⚙️ Setup & Local Development
+# ⚙️ Local Setup
 
-### 1. Create Environment
+## Create Environment
 
 ```bash
 python -m venv velra_env
-# Windows:
+```
+
+Windows:
+
+```bash
 velra_env\Scripts\activate
-# Mac/Linux:
+```
+
+Mac/Linux:
+
+```bash
 source velra_env/bin/activate
 ```
 
-### 2. Install Dependencies
+---
+
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Setup Environment Variables
+---
 
-Create a `.env` file in the root directory:
+## Environment Variables
+
+Create `.env`
 
 ```env
-LLM_PROVIDER=openai
-MODEL_NAME=gpt-4o-mini
-OPENAI_API_KEY=your_api_key_here
-```
-
-### 4. Run the Backend (FastAPI)
-
-```bash
-uvicorn backend.app:app --reload
-```
-
-### 5. Run the Frontend (Streamlit)
-
-Open a new terminal window, activate the environment, and run:
-
-```bash
-streamlit run frontend/app.py
+LLM_PROVIDER=amd
+MODEL_NAME=Qwen/Qwen2.5-7B-Instruct
+AMD_BASE_URL=http://YOUR_GPU_IP:8000/v1
 ```
 
 ---
 
-*Note: If deploying to Hugging Face Spaces, the platform will automatically read the `app_file` parameter in the header and launch the Streamlit frontend. The backend FastAPI logic is currently separated; for a pure single-container HF Space, ensure both services run or migrate the backend logic into the Streamlit lifecycle if needed.*
+## Run Application
+
+```bash
+bash start.sh
+```
+
+---
+
+# 🎥 Demo
+
+The platform supports:
+
+* screenshot uploads
+* OCR extraction
+* emotional analysis
+* strategy generation
+* objective-aware relationship intelligence
+
+---
+
+# 👨‍💻 Built For
+
+AMD x lablab.ai AI Hackathon 2026
